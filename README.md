@@ -10,6 +10,10 @@ quota stays separate from recorded shares, every share names its
 denominator, and a missing split is shown as not available, never as zero
 usage.
 
+![Muse Token Quota Dashboard sample](docs/social-preview.svg)
+
+Sample data only in the image above.
+
 ## Install with Muse
 
 Copy this prompt and send it to your Muse:
