@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "muse-token-quota-dashboard"
+version = "0.1.0"
+description = "Offline dashboard for Muse token and quota usage snapshots"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+muse-token-quota-dashboard = "muse_token_quota_dashboard:main"
+
+[tool.setuptools]
+py-modules = ["muse_token_quota_dashboard"]

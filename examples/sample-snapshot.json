@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "sample": true,
+  "generated_at": "Jan 5, 2026 at 9:00 AM Pacific",
+  "refresh_label": "Daily in the morning Pacific time",
+  "quota": {
+    "percent_used": 42,
+    "label": "of the weekly limit used",
+    "plan_label": "Sample plan",
+    "reset_at": "Jan 11, 2026 at 9:44 AM Pacific",
+    "additional_label": "Additional tokens 0 percent used with 1B left as reported"
+  },
+  "windows": {
+    "weekly": {
+      "label": "Current weekly window",
+      "range_label": "Jan 4, 2026 at 9:44 AM Pacific to Jan 5, 2026 at 9:00 AM Pacific",
+      "total": 120000000,
+      "input": 119000000,
+      "output": 1000000,
+      "rows": 900
+    },
+    "all": {
+      "label": "All recorded",
+      "range_label": "Oct 1, 2025 to Jan 5, 2026 at 9:00 AM Pacific",
+      "total": 900000000,
+      "input": 894000000,
+      "output": 6000000,
+      "rows": 5200
+    }
+  },
+  "conversations": [
+    {
+      "label": "Main chat",
+      "group": "Main",
+      "weekly": 12000000,
+      "all": 400000000,
+      "rows": 3000,
+      "note": "Main conversation recorded rows."
+    },
+    {
+      "label": "Side chat A",
+      "group": "Side chats",
+      "weekly": 30000000,
+      "all": 150000000,
+      "rows": 700,
+      "note": "Side conversation recorded rows."
+    },
+    {
+      "label": "Side chat B",
+      "group": "Side chats",
+      "weekly": 18000000,
+      "all": 90000000,
+      "rows": 500,
+      "note": "Side conversation recorded rows."
+    },
+    {
+      "label": "Not linked to a chat",
+      "group": "Not linked",
+      "weekly": 60000000,
+      "all": 260000000,
+      "rows": 1000,
+      "note": "Feed, background, voice, mail and other unlinked recorded rows."
+    }
+  ],
+  "work_types": [
+    {
+      "label": "Conversation agents",
+      "weekly": 36000000,
+      "all": 450000000,
+      "rows": 2600,
+      "note": "Root conversation work."
+    },
+    {
+      "label": "Delegated agents",
+      "weekly": 48000000,
+      "all": 220000000,
+      "rows": 1400,
+      "note": "Delegated subagent work."
+    },
+    {
+      "label": "Feed",
+      "weekly": 12000000,
+      "all": 80000000,
+      "rows": 600,
+      "note": "Feed generation work."
+    },
+    {
+      "label": "Browser work",
+      "weekly": 6000000,
+      "all": 60000000,
+      "rows": 300,
+      "note": "Browser task work."
+    },
+    {
+      "label": "Space builds",
+      "weekly": 10000000,
+      "all": 50000000,
+      "rows": 200,
+      "note": "Space and artifact build work."
+    },
+    {
+      "label": "Background improvement",
+      "weekly": 8000000,
+      "all": 40000000,
+      "rows": 100,
+      "note": "Background improvement work."
+    }
+  ],
+  "daily": [
+    {
+      "label": "Dec 23, 2025",
+      "total": 40000000
+    },
+    {
+      "label": "Dec 24, 2025",
+      "total": 38000000
+    },
+    {
+      "label": "Dec 25, 2025",
+      "total": 30000000
+    },
+    {
+      "label": "Dec 26, 2025",
+      "total": 34000000
+    },
+    {
+      "label": "Dec 27, 2025",
+      "total": 36000000
+    },
+    {
+      "label": "Dec 28, 2025",
+      "total": 42000000
+    },
+    {
+      "label": "Dec 29, 2025",
+      "total": 55000000
+    },
+    {
+      "label": "Dec 30, 2025",
+      "total": 58000000
+    },
+    {
+      "label": "Dec 31, 2025",
+      "total": 50000000
+    },
+    {
+      "label": "Jan 1, 2026",
+      "total": 44000000
+    },
+    {
+      "label": "Jan 2, 2026",
+      "total": 52000000
+    },
+    {
+      "label": "Jan 3, 2026",
+      "total": 60000000
+    },
+    {
+      "label": "Jan 4, 2026",
+      "total": 70000000
+    },
+    {
+      "label": "Jan 5, 2026 partial",
+      "total": 50000000
+    }
+  ],
+  "scheduled": {
+    "coverage": {
+      "total_runs": 400,
+      "worker_runs": 100,
+      "weekly_runs": 120,
+      "weekly_worker_runs": 30,
+      "note": "Direct worker recorded tokens are a floor for scheduled work. Delegated work spawned by a run may not link back."
+    },
+    "jobs": [
+      {
+        "label": "Scheduled job A",
+        "worker_runs": 40,
+        "rows": 40,
+        "weekly": 900000,
+        "all": 2400000,
+        "note": "Direct worker recorded rows."
+      },
+      {
+        "label": "Scheduled job B",
+        "worker_runs": 20,
+        "rows": 20,
+        "weekly": 500000,
+        "all": 1100000,
+        "note": "Direct worker recorded rows."
+      },
+      {
+        "label": "Scheduled phone call",
+        "worker_runs": 2,
+        "rows": 2,
+        "weekly": null,
+        "all": 40000,
+        "note": "No recorded rows in the current weekly window."
+      }
+    ]
+  },
+  "phone_voice": {
+    "ledger_entries": 3,
+    "caller_status": "Not available yet",
+    "rows": [
+      {
+        "label": "Scheduled phone call",
+        "weekly": null,
+        "all": 40000,
+        "rows": 2,
+        "note": "Direct worker recorded rows only."
+      },
+      {
+        "label": "Voice",
+        "weekly": null,
+        "all": 900000,
+        "rows": 4,
+        "note": "Voice work type recorded rows."
+      },
+      {
+        "label": "Caller tokens",
+        "weekly": null,
+        "all": null,
+        "rows": null,
+        "note": "Caller token use is not available in records checked."
+      }
+    ]
+  },
+  "splits": {
+    "cached_input": {
+      "status": "Not available yet",
+      "rows_checked": 0,
+      "total": null,
+      "note": "No cached input rows in records checked."
+    },
+    "reasoning": {
+      "status": "Not available yet",
+      "rows_checked": 0,
+      "total": null,
+      "note": "No reasoning rows in records checked."
+    }
+  },
+  "activity": {
+    "browser_tasks": 120,
+    "browser_steps": 3000,
+    "feed_succeeded": 300,
+    "feed_failed": 4
+  },
+  "method_notes": [
+    "Conversation view and work type view overlap. Each sums to the same recorded total for the chosen window. Do not add the two views together.",
+    "Scheduled direct worker totals overlap the main views. Do not add them to the totals above.",
+    "Percent shares use the denominator named beside them and may not sum to 100 after rounding."
+  ]
+}
