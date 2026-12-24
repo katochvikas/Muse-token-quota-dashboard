@@ -177,3 +177,23 @@ the workflow run number.
 ## License
 
 MIT. See `LICENSE`.
+
+## Design specification
+
+The generated page follows one professional UI design specification.
+Apple guidance governs usability and accessibility.
+One spacing scale only, base 4 pixels, layout gaps in multiples of 8.
+Breakpoints are 600, 840, 1200, and 1600 pixels.
+Wide content maximum is 1296 pixels including margins.
+Type roles are Display, Headline, Title, Body, Body small, Label, and Caption.
+Weights are 400 and 600 only.
+Targets are at least 44 by 44 pixels.
+Focus ring is 2 pixels with 2 pixel offset.
+Cards use radius 12. Controls use radius 8. Chips use pill radius.
+Motion uses 150 milliseconds for small state change and 250 milliseconds for panel or dialog entry.
+Reduced motion removes movement. Forced colors and print views are supported.
+
+Named exceptions: border 1 pixel, focus ring 2 pixels, focus offset 2 pixels,
+optical icon shift 2 pixels, target 44 pixels, pill radius, fluid layout for
+wide data regions, and user chosen compact density for data lists only.
+Compact density never applies to menus, dialogs, forms, or navigation.

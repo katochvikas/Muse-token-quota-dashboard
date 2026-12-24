@@ -341,5 +341,106 @@ class CliTests(unittest.TestCase):
             self.assertEqual(loaded, dash.SAMPLE_SNAPSHOT)
 
 
+class DesignSpecificationTests(unittest.TestCase):
+    def css(self):
+        return dash.CSS
+
+    def test_spacing_tokens_match_specification(self):
+        css = self.css()
+        for name, value in [
+            ("--space-0", "0"), ("--space-1", "4px"), ("--space-2", "8px"),
+            ("--space-3", "12px"), ("--space-4", "16px"), ("--space-5", "20px"),
+            ("--space-6", "24px"), ("--space-8", "32px"), ("--space-10", "40px"),
+            ("--space-12", "48px"), ("--space-16", "64px"), ("--space-20", "80px"),
+            ("--space-24", "96px"),
+        ]:
+            self.assertIn(f"{name}:{value}", css)
+
+    def test_no_banned_spacing_values_in_css(self):
+        css = re.sub(r"/\*.*?\*/", "", self.css(), flags=re.S)
+        banned = {2, 6, 10, 14, 18, 22, 26, 28, 36, 46, 52, 56}
+        found = []
+        for prop in ("padding", "margin", "gap", "top", "right", "bottom", "left"):
+            for match in re.finditer(rf"(?:^|[;{{])\s*{prop}(?:-[a-z]+)?:([^;}}]+)", css):
+                for number in re.findall(r"(-?\d+)px", match.group(1)):
+                    if abs(int(number)) in banned:
+                        found.append((prop, number, match.group(0)[:80]))
+        self.assertEqual(found, [])
+
+    def test_breakpoints_and_content_width_match_specification(self):
+        css = self.css()
+        for width in (600, 840, 1200, 1600):
+            self.assertIn(f"@media (min-width:{width}px)", css)
+        for old in (470, 680, 860, 1020):
+            self.assertNotIn(f"{old}px", css)
+        self.assertIn("max-width:1296px", css)
+        self.assertIn("max-width:864px", css)
+        self.assertNotIn("1180px", css)
+
+    def test_type_roles_and_weights_only(self):
+        css = self.css()
+        for size in ("2rem", "1.5rem", "1.25rem", "1rem", ".875rem", ".75rem"):
+            self.assertIn(f"font-size:{size}", css)
+        weights = set(re.findall(r"font-weight:(\d+)", css))
+        self.assertLessEqual(weights, {"400", "600"})
+        self.assertIn("font-variant-numeric:tabular-nums", css)
+
+    def test_targets_focus_radius_and_motion_tokens(self):
+        css = self.css()
+        self.assertIn("--target:44px", css)
+        self.assertIn("outline:2px solid var(--accent);outline-offset:2px", css)
+        self.assertIn("--radius-2:8px", css)
+        self.assertIn("--radius-3:12px", css)
+        self.assertIn("--motion-small:150ms", css)
+        self.assertIn("--motion-panel:250ms", css)
+        self.assertIn("prefers-reduced-motion:reduce", css)
+        self.assertIn("forced-colors:active", css)
+
+    def test_semantic_color_contrast_pairs(self):
+        def luminance(hex_color):
+            channels = [int(hex_color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+            channels = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+            return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+
+        def contrast(first, second):
+            one, two = luminance(first), luminance(second)
+            return (max(one, two) + 0.05) / (min(one, two) + 0.05)
+
+        palettes = [
+            {"bg": "#edf1f4", "card": "#ffffff", "surface": "#f6f9fb", "soft": "#e3f0f7",
+             "text": "#15212d", "muted": "#526371", "accent": "#075f86", "warn": "#8a5605",
+             "border_strong": "#5f7486", "on_accent": "#ffffff"},
+            {"bg": "#0f161d", "card": "#18222c", "surface": "#1e2a35", "soft": "#1d3547",
+             "text": "#eef4f8", "muted": "#a9bcc9", "accent": "#72c5e9", "warn": "#e8b34b",
+             "border_strong": "#7d95a8", "on_accent": "#0f161d"},
+        ]
+        for palette in palettes:
+            for foreground in ("text", "muted", "accent", "warn"):
+                for background in ("bg", "card", "surface", "soft"):
+                    self.assertGreaterEqual(contrast(palette[foreground], palette[background]), 4.5)
+            for background in ("bg", "card", "surface"):
+                self.assertGreaterEqual(contrast(palette["border_strong"], palette[background]), 3.0)
+                self.assertGreaterEqual(contrast(palette["accent"], palette[background]), 3.0)
+            self.assertGreaterEqual(contrast(palette["on_accent"], palette["accent"]), 4.5)
+
+    def test_raw_colors_only_in_token_definitions(self):
+        css = self.css()
+        body = re.sub(r":root(?:\[[^\]]+\])?\{[^}]+\}", "", css)
+        body = re.sub(r"@media \(prefers-color-scheme:dark\)\{:root[^{]+\{[^}]+\}\}", "", body)
+        self.assertEqual(re.findall(r"#[0-9a-fA-F]{6}", body), [])
+        self.assertNotIn("#075f86", dash.JS)
+        self.assertIn("var(--chart-1)", dash.JS)
+
+    def test_dialog_table_and_empty_state_recipes(self):
+        css = self.css()
+        self.assertIn("dialog{", css)
+        self.assertIn("max-width:560px", css)
+        self.assertIn("padding:var(--space-6)", css)
+        self.assertIn("th,td{padding:var(--space-3) var(--space-4)", css)
+        self.assertIn(".empty{", css)
+        self.assertIn("padding:var(--space-8)", css)
+        self.assertIn("@media print", css)
+
+
 if __name__ == "__main__":
     unittest.main()
